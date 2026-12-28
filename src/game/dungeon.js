@@ -32,7 +32,7 @@ const enterNewRoom = (state, { dungeon, room }) => {
     ...state,
     dungeon,
     room,
-    hp: state.hp + state.regenerate,
+    hp: state.hp + Math.min(prevState.hp + prevState.regenerate, 21),
     progress: dungeon.length,
     potionDrank: false,
     isRoomComplete: false,
